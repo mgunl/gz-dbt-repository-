@@ -1,21 +1,50 @@
 
 version: 2
 
-models:
-    - name: my_first_dbt_model
-      description: "A starter dbt model"
-      columns:
-          - name: id
-            description: "The primary key for this table"
-            tests:
-                - unique
-                - not_null
+sources:
+  - name: raw_sales 
+    schema: gz_raw_data_1
+    description: dataset that contains tables
+    tables:
+      - name: sales 
+        identifier: raw_gz_sales_copy
+        description: sale data at greenwez
+        columns:
 
-    - name: my_second_dbt_model
-      description: "A starter dbt model"
-      columns:
-          - name: id
-            description: "The primary key for this table"
+          - name: date_date
+            description: date of the order in date format
             tests:
-                - unique
-                - not_null
+              - not_null
+
+          - name: orders_id
+            description: id of the order
+            tests:
+              - not_null
+
+      - name: products
+        identifier: raw_gz_product_copy
+        description: product catalogue
+        columns:
+          - name: products_id
+            description: id of the product
+            tests:
+              - not_null
+              - unique 
+
+      - name: ship
+        identifier: raw_gz_ship_copy
+        description: shipment information of each order
+        columns:
+          - name: orders_id 
+            description: id of the order
+            tests:
+              - unique
+              - not_null
+              
+              
+              
+
+              
+          
+              
+              
