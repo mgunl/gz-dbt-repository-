@@ -5,10 +5,20 @@ sources:
   - name: raw_sales 
     schema: gz_raw_data_1
     description: dataset that contains tables
+
+    
+
     tables:
       - name: sales 
         identifier: raw_gz_sales_copy
         description: sale data at greenwez
+        config: 
+          freshness: 
+            error_after:
+             count: 9000
+             period: day
+          loaded_at_field: "CAST(date_date  AS timestamp)" 
+
         columns:
 
           - name: date_date
