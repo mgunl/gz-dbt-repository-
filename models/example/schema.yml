@@ -12,6 +12,7 @@ sources:
       - name: sales 
         identifier: raw_gz_sales_copy
         description: sale data at greenwez
+        
         config: 
           freshness: 
             error_after:
